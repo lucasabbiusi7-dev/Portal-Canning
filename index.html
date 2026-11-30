@@ -100,14 +100,14 @@
 
     <script>
         // =========================================================================
-        // 1. CONFIGURACIÓN PRINCIPAL (Cambiá tu número de WhatsApp y claves Supabase)
+        // 1. CONFIGURACIÓN PRINCIPAL
         // =========================================================================
-        const WHATSAPP_NUMERO = '5491100000000'; // Formato internacional sin '+' ni espacios (ej: 5491123456789)
-        const SUPABASE_URL = 'PEGÁ_ACÁ_TU_PROJECT_URL_DE_SUPABASE';
-        const SUPABASE_ANON_KEY = 'PEGÁ_ACÁ_TU_ANON_PUBLIC_KEY_DE_SUPABASE';
-        const NOMBRE_TABLA = 'propiedades';
+        const WHATSAPP_NUMERO = '5491165101807';
+        const SUPABASE_URL = 'https://ezrvhqmdeniouuzvtklz.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_AHRhaLqwbVaiEhBSih4U6w_lC_wN_oJ';
+        const NOMBRE_TABLA = 'Propiedades';
 
-        // Propiedades de ejemplo en Canning (alternando Venta y Alquiler)
+        // Propiedades de ejemplo en Canning (respaldo si la tabla aún está vacía)
         const PROPIEDADES_EJEMPLO = [
             {
                 id: 1,
@@ -292,8 +292,8 @@
             // Renderiza inmediatamente la vista previa con propiedades de Venta y Alquiler
             renderizarTarjetas(propiedadesCargadas);
 
-            // Si ya pegaste tus credenciales de Supabase, reemplaza los ejemplos con tus datos reales
-            if (!SUPABASE_URL.includes('sb_publishable_AHRhaLqwbVaiEhBSih4U6w_lC_wN_oJ') && !SUPABASE_ANON_KEY.includes('sb_secret_5lf8lj2Sl_rhjjumkp79PA_ZcFKES8z')) {
+            // Conecta con Supabase y reemplaza los ejemplos si hay datos cargados
+            if (SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.includes('PEGÁ_ACÁ')) {
                 try {
                     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                     const { data, error } = await supabaseClient
@@ -301,7 +301,9 @@
                         .select('*')
                         .order('id', { ascending: false });
 
-                    if (!error && data && data.length > 0) {
+                    if (error) {
+                        console.error('Error al consultar Supabase:', error.message);
+                    } else if (data && data.length > 0) {
                         propiedadesCargadas = data;
                         renderizarTarjetas(propiedadesCargadas);
                     }
