@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Canning | Propiedades Exclusivas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente profesional Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- SDK de Supabase (listo para conectar) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0f172a',
+                        skyaccent: '#0284c7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-slate-200 text-slate-800 antialiased flex flex-col">
+
+    <!-- Header Sticky -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white px-6 py-4 shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center shadow-md">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                </div>
+                <span class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+                    Portal Canning
+                </span>
+            </div>
+            <span class="bg-white/10 border border-white/15 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-200">
+                Corredor Inmobiliario &amp; Asesoría
+            </span>
+        </div>
+    </header>
+
+    <!-- Hero Banner con degradado azul oscuro a cyan -->
+    <section class="bg-gradient-to-br from-slate-900 via-blue-900 to-sky-600 text-white pt-16 pb-24 px-6 text-center rounded-b-[2.5rem] shadow-xl">
+        <div class="max-w-3xl mx-auto">
+            <span class="inline-block mb-4 px-3.5 py-1 rounded-full bg-sky-400/20 border border-sky-300/30 text-sky-200 text-xs font-semibold uppercase tracking-wider">
+                Zona Sur • Barrios Privados &amp; Desarrollos
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+                Encontrá tu próximo lugar en Canning
+            </h1>
+            <p class="text-base sm:text-lg text-slate-200/90 max-w-2xl mx-auto leading-relaxed">
+                Propiedades seleccionadas en barrios privados, desarrollos y oportunidades de inversión en Zona Sur.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contenedor Principal de Propiedades -->
+    <main class="max-w-7xl w-full mx-auto px-6 -mt-12 pb-16 flex-grow">
+        <!-- Barra de filtros por Operación (Todas / Venta / Alquiler) -->
+        <div class="bg-white/95 backdrop-blur-md rounded-2xl p-4 mb-8 shadow-md border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Catálogo en Canning (<span id="contador-propiedades">6</span> propiedades)</span>
+            </div>
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button onclick="filtrar('Todas')" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition cursor-pointer">
+                    Todas
+                </button>
+                <button onclick="filtrar('Venta')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                    Venta
+                </button>
+                <button onclick="filtrar('Alquiler')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                    Alquiler
+                </button>
+            </div>
+        </div>
+
+        <!-- Grilla Responsive 3 Columnas -->
+        <div id="propiedades-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Las tarjetas se renderizan automáticamente -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/70 border-t border-slate-200 py-8 px-6 text-center text-sm text-slate-500">
+        <p class="font-semibold text-slate-700 mb-1">Portal Canning</p>
+        <p>&copy; 2026 Todos los derechos reservados • Ruta 52 &amp; Ruta 58, Canning, Buenos Aires.</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. CONFIGURACIÓN PRINCIPAL (Cambiá tu número de WhatsApp y claves Supabase)
+        // =========================================================================
+        const WHATSAPP_NUMERO = '5491100000000'; // Formato internacional sin '+' ni espacios (ej: 5491123456789)
+        const SUPABASE_URL = 'PEGÁ_ACÁ_TU_PROJECT_URL_DE_SUPABASE';
+        const SUPABASE_ANON_KEY = 'PEGÁ_ACÁ_TU_ANON_PUBLIC_KEY_DE_SUPABASE';
+        const NOMBRE_TABLA = 'propiedades';
+
+        // Propiedades de ejemplo en Canning (alternando Venta y Alquiler)
+        const PROPIEDADES_EJEMPLO = [
+            {
+                id: 1,
+                operacion: 'Venta',
+                barrio: 'Terralagos',
+                titulo: 'Casa Moderna con Vista a la Laguna — Terralagos',
+                descripcion: 'Imponente residencia minimalista de 280 m² cubiertos en dos plantas. 4 dormitorios en suite, galería con parrilla, piscina climatizada y acceso a Crystal Lagoon.',
+                precio: 'USD 380.000',
+                ambientes: '5 amb • 280 m²',
+                foto: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 2,
+                operacion: 'Alquiler',
+                barrio: 'Saint Thomas',
+                titulo: 'Casa Familiar Parquizada — Saint Thomas Este',
+                descripcion: 'Excelente propiedad desarrollada sobre lote central de 900 m². Amplio living comedor con doble altura, 4 dormitorios, escritorio, galería con parrilla y piscina.',
+                precio: 'USD 2.400 / mes',
+                ambientes: '5 amb • 310 m²',
+                foto: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 3,
+                operacion: 'Venta',
+                barrio: 'El Rocío',
+                titulo: 'Casa a Estrenar en Una Planta — El Rocío',
+                descripcion: 'Diseño funcional y luminoso. Living comedor integrado, cocina con isla, 3 dormitorios (principal con vestidor y baño en suite), galería semicubierta y piscina.',
+                precio: 'USD 245.000',
+                ambientes: '4 amb • 195 m²',
+                foto: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 4,
+                operacion: 'Alquiler',
+                barrio: 'Canning Centro',
+                titulo: 'Departamento 3 Ambientes con Balcón Terraza — Canning Centro',
+                descripcion: 'A pasos de Las Toscas Shopping. Edificio con seguridad 24 hs, SUM y piscina. Living luminoso, cocina equipada, 2 dormitorios, cochera cubierta y baulera.',
+                precio: 'USD 950 / mes',
+                ambientes: '3 amb • 85 m²',
+                foto: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 5,
+                operacion: 'Venta',
+                barrio: 'Saint Thomas',
+                titulo: 'Residencia Contemporánea frente al Golf — Saint Thomas Sur',
+                descripcion: 'Terminaciones premium, aberturas DVH, losa radiante, quincho cerrado con cerramientos de vidrio, 4 suites y piscina desbordante con vista abierta.',
+                precio: 'USD 520.000',
+                ambientes: '6 amb • 360 m²',
+                foto: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 6,
+                operacion: 'Alquiler',
+                barrio: 'Terralagos',
+                titulo: 'Duplex Moderno a Estrenar — Terralagos',
+                descripcion: 'Ideal para vivienda permanente. 3 dormitorios (uno en suite), playroom, jardín propio con parrilla, pérgola para dos vehículos y acceso a todos los amenities.',
+                precio: 'USD 1.850 / mes',
+                ambientes: '4 amb • 180 m²',
+                foto: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        let propiedadesCargadas = [...PROPIEDADES_EJEMPLO];
+
+        function formatearPrecio(item) {
+            const raw = item.precio || item.price;
+            if (!raw) return 'Consultar valor';
+            if (typeof raw === 'number') {
+                const esAlquiler = (item.operacion || '').toLowerCase().includes('alquiler');
+                return `USD ${raw.toLocaleString('es-AR')}${esAlquiler ? ' / mes' : ''}`;
+            }
+            return raw;
+        }
+
+        function renderizarTarjetas(lista) {
+            const contenedor = document.getElementById('propiedades-container');
+            const contador = document.getElementById('contador-propiedades');
+            if (contador) contador.textContent = lista.length;
+
+            if (!lista || lista.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-10 text-center shadow-md border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800">No encontramos propiedades en esta categoría</h3>
+                        <p class="text-sm text-slate-500 mt-1">Probá seleccionando "Todas" para ver el catálogo completo.</p>
+                    </div>`;
+                return;
+            }
+
+            contenedor.innerHTML = lista.map(item => {
+                const titulo = item.titulo || item.title || 'Propiedad sin título';
+                const descripcion = item.descripcion || item.description || 'Consultanos para más detalles sobre esta propiedad.';
+                const operacionRaw = (item.operacion || item.operation || 'Venta').trim();
+                const esAlquiler = operacionRaw.toLowerCase().includes('alquiler');
+                const operacionLabel = esAlquiler ? 'Alquiler' : 'Venta';
+                const badgeOperacionClases = esAlquiler
+                    ? 'bg-amber-500 text-white shadow-amber-500/30'
+                    : 'bg-sky-600 text-white shadow-sky-600/30';
+
+                const precioTexto = formatearPrecio(item);
+                const imagen = item.foto || item.imagen || item.image || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80';
+                const detalles = item.ambientes || item.barrio || 'Canning';
+
+                const mensajeWa = encodeURIComponent(`Hola Portal Canning! Me interesa consultar por la propiedad en ${operacionLabel}: "${titulo}" (${precioTexto}).`);
+                const linkWhatsapp = `https://wa.me/${WHATSAPP_NUMERO}?text=${mensajeWa}`;
+
+                return `
+                    <article class="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-slate-200/80 transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+                        <div class="relative h-60 bg-slate-200 overflow-hidden">
+                            <img
+                                src="${imagen}"
+                                alt="${titulo}"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80'"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+
+                            <!-- Badge Operación (Venta / Alquiler) -->
+                            <span class="absolute top-4 left-4 ${badgeOperacionClases} font-extrabold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-lg">
+                                ${operacionLabel}
+                            </span>
+
+                            <!-- Badge Detalles / Ambientes -->
+                            <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-md text-slate-800 font-semibold text-xs px-3 py-1.5 rounded-full shadow">
+                                ${detalles}
+                            </span>
+
+                            <!-- Etiqueta de precio -->
+                            <span class="absolute bottom-4 left-4 bg-slate-900/90 backdrop-blur-md border border-white/15 text-sky-400 font-extrabold text-lg px-4 py-1.5 rounded-2xl shadow-lg">
+                                ${precioTexto}
+                            </span>
+                        </div>
+
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-900 mb-2 leading-snug group-hover:text-sky-700 transition-colors">
+                                    ${titulo}
+                                </h2>
+                                <p class="text-sm text-slate-500 line-clamp-3 mb-6 leading-relaxed">
+                                    ${descripcion}
+                                </p>
+                            </div>
+
+                            <!-- Botón directo a WhatsApp -->
+                            <a
+                                href="${linkWhatsapp}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3.5 px-5 rounded-2xl transition-all duration-200 text-sm shadow-md hover:shadow-lg flex items-center justify-center gap-2.5"
+                            >
+                                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                                </svg>
+                                <span>Consultar por WhatsApp</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filtrar(operacion) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent.trim() === operacion) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer';
+                }
+            });
+
+            if (operacion === 'Todas') {
+                renderizarTarjetas(propiedadesCargadas);
+            } else {
+                const filtradas = propiedadesCargadas.filter(p =>
+                    (p.operacion || p.operation || 'Venta').toLowerCase().includes(operacion.toLowerCase())
+                );
+                renderizarTarjetas(filtradas);
+            }
+        }
+
+        async function inicializarPortal() {
+            // Renderiza inmediatamente la vista previa con propiedades de Venta y Alquiler
+            renderizarTarjetas(propiedadesCargadas);
+
+            // Si ya pegaste tus credenciales de Supabase, reemplaza los ejemplos con tus datos reales
+            if (!SUPABASE_URL.includes('sb_publishable_AHRhaLqwbVaiEhBSih4U6w_lC_wN_oJ') && !SUPABASE_ANON_KEY.includes('sb_secret_5lf8lj2Sl_rhjjumkp79PA_ZcFKES8z')) {
+                try {
+                    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                    const { data, error } = await supabaseClient
+                        .from(NOMBRE_TABLA)
+                        .select('*')
+                        .order('id', { ascending: false });
+
+                    if (!error && data && data.length > 0) {
+                        propiedadesCargadas = data;
+                        renderizarTarjetas(propiedadesCargadas);
+                    }
+                } catch (err) {
+                    console.warn('Usando datos de vista previa:', err.message);
+                }
+            }
+        }
+
+        inicializarPortal();
+    </script>
+</body>
+</html>
